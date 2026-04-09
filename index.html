@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NSW Selective High School Practice Tests</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════
+       SCREEN 1: HOME
+  ══════════════════════════════════════════ -->
+  <div id="screen-home" class="screen active">
+    <div class="home-card">
+      <div class="home-logo">📚</div>
+      <h1>Selective High School</h1>
+      <p class="subtitle">NSW Practice Tests &mdash; Choose a test to begin</p>
+
+      <div class="test-grid">
+        <button class="test-btn" onclick="selectTest(1)">
+          <div class="test-num">1</div>
+          <div class="test-info">
+            <h3>Practice Test 1</h3>
+            <p>Reading &bull; Maths &bull; Thinking Skills &bull; Writing</p>
+          </div>
+        </button>
+        <button class="test-btn" onclick="selectTest(2)">
+          <div class="test-num">2</div>
+          <div class="test-info">
+            <h3>Practice Test 2</h3>
+            <p>Reading &bull; Maths &bull; Thinking Skills &bull; Writing</p>
+          </div>
+        </button>
+        <button class="test-btn" onclick="selectTest(3)">
+          <div class="test-num">3</div>
+          <div class="test-info">
+            <h3>Practice Test 3</h3>
+            <p>Reading &bull; Maths &bull; Thinking Skills &bull; Writing</p>
+          </div>
+        </button>
+      </div>
+
+      <div class="home-note">
+        ⏱️ Timed sections &bull; Skip &amp; return to questions &bull; Results after each section
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SCREEN 2: SECTION SELECT
+  ══════════════════════════════════════════ -->
+  <div id="screen-section-select" class="screen">
+    <div class="top-bar">
+      <button class="back-btn" onclick="showHome()">← Back</button>
+      <h2 id="section-select-title">Practice Test 1</h2>
+    </div>
+    <div class="section-select-body">
+      <h3>Choose a section</h3>
+      <div class="section-cards" id="section-cards"></div>
+
+      <div class="divider">or</div>
+      <button class="start-all-btn" onclick="startAllSections()">Start Full Test in Order →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SCREEN 3: QUESTION
+  ══════════════════════════════════════════ -->
+  <div id="screen-question" class="screen">
+    <div class="question-header">
+      <div class="question-header-top">
+        <span class="section-label" id="q-section-label">Reading</span>
+        <div class="timer-display" id="timer-display">
+          <span>⏱</span>
+          <span id="timer-text">0:00</span>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="exitSection()">✕ Exit Section</button>
+      </div>
+      <div class="progress-bar-wrap">
+        <span class="q-label" id="q-progress-label">Q 1 of 17</span>
+        <div class="progress-bar">
+          <div class="progress-bar-fill" id="progress-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="question-dots-wrap" style="margin-top:8px">
+        <div class="question-dots" id="question-dots"></div>
+      </div>
+    </div>
+
+    <div class="question-body" id="question-body">
+      <!-- Filled dynamically -->
+    </div>
+
+    <div class="question-footer">
+      <div class="footer-left">
+        <button class="btn btn-ghost btn-sm" id="btn-prev" onclick="prevQuestion()">← Prev</button>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <button class="btn btn-outline btn-sm" onclick="skipQuestion()">Skip →</button>
+        <button class="btn btn-primary btn-sm" id="btn-next" onclick="nextQuestion()">Next →</button>
+        <button class="btn btn-success btn-sm" id="btn-finish" onclick="finishSection()" style="display:none">Finish Section ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SCREEN 4: SECTION RESULTS
+  ══════════════════════════════════════════ -->
+  <div id="screen-results" class="screen">
+    <div class="top-bar">
+      <button class="back-btn" onclick="backToSectionSelect()">← Back to Sections</button>
+      <h2 id="results-section-title">Results</h2>
+    </div>
+    <div class="results-body">
+      <div class="results-hero" id="results-hero"></div>
+      <div class="results-actions" id="results-actions"></div>
+      <div class="review-header">Question Review</div>
+      <div class="review-list" id="review-list"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SCREEN 5: TEST COMPLETE
+  ══════════════════════════════════════════ -->
+  <div id="screen-complete" class="screen">
+    <div class="complete-card">
+      <div class="trophy">🏆</div>
+      <h2>Test Complete!</h2>
+      <p class="complete-subtitle" id="complete-subtitle">Great work, Jerry!</p>
+      <div class="section-scores" id="section-scores"></div>
+      <div class="overall-score" id="overall-score"></div>
+      <div class="complete-actions">
+        <button class="btn btn-primary" onclick="showHome()">← Choose Another Test</button>
+        <button class="btn btn-ghost" onclick="reviewAllResults()">Review All Answers</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
